@@ -96,11 +96,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
         private static bool IsExplicitInvocation(Query query) =>
             query.ActionKeyword == "=";
 
-        public List<Result> Query(Query query)
-        {
-            PluginLogger.Debug($"Immediate Query: actionKeyword='{query.ActionKeyword}' search='{query.Search}'");
-            return new List<Result>();
-        }
+        public List<Result> Query(Query query) => new List<Result>();
 
         public List<Result> Query(Query query, bool delayedExecution)
         {
