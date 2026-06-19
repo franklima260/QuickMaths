@@ -1,5 +1,6 @@
 using System.Threading;
 using Community.PowerToys.Run.Plugin.QuickMaths;
+using Microsoft.PowerToys.Settings.UI.Library;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Wox.Plugin;
@@ -10,8 +11,6 @@ namespace QuickMaths.Tests
     /// Tests for Main.Query() paths. Init() is intentionally not called — IcoPath
     /// will be null but all Result content fields are still verifiable.
     ///
-    /// UpdateSettings tests are omitted: PowerLauncherPluginSettings requires
-    /// WinRT.Runtime which is unavailable in the headless test host.
     /// </summary>
     [TestClass]
     public class MainTests
@@ -28,6 +27,18 @@ namespace QuickMaths.Tests
 
         [TestCleanup]
         public void Cleanup() => _main.Dispose();
+
+        // --- UpdateSettings tests ---
+
+        [TestMethod]
+        public void UpdateSettings_NullAdditionalOptions_DoesNotThrow()
+        {
+            var settings = new PowerLauncherPluginSettings { AdditionalOptions = null };
+            _main.UpdateSettings(settings);
+
+            // If we reach here, no exception was thrown
+            Assert.IsTrue(true);
+        }
 
         // --- Immediate (non-delayed) Query always returns empty ---
 
