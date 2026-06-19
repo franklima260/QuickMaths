@@ -28,6 +28,9 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
         /// Prepends '0' to any bare leading decimal point (e.g. ".5*2" → "0.5*2")
         /// so Wolfram does not interpret the dot as a punctuation mark.
         /// </summary>
+        private static readonly System.Text.RegularExpressions.Regex _normalizeRegex =
+            new System.Text.RegularExpressions.Regex(@"(?<![0-9])\.(?=[0-9])", System.Text.RegularExpressions.RegexOptions.Compiled);
+
         internal static string NormalizeQuery(string query)
         {
             // Replace every occurrence of a decimal point that is preceded by a
@@ -35,10 +38,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
             // Examples:  .5*2  → 0.5*2
             //            1+.5  → 1+0.5
             //            .5+.3 → 0.5+0.3
-            return System.Text.RegularExpressions.Regex.Replace(
-                query,
-                @"(?<![0-9])\.(?=[0-9])",
-                "0.");
+            return _normalizeRegex.Replace(query, "0.");
         }
 
         public async Task<string> QueryAsync(string query, CancellationToken token)
