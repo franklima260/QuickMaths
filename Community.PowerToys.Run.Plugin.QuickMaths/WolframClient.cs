@@ -20,7 +20,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
         public void UpdateAppId(string appId)
         {
             _appId = appId;
-            PluginLogger.Debug("App ID " + (string.IsNullOrWhiteSpace(appId) ? "cleared" : "set") + ".");
+            PluginLogger.Debug($"App ID {(string.IsNullOrWhiteSpace(appId) ? "cleared" : "set")}.");
         }
 
         /// <summary>
