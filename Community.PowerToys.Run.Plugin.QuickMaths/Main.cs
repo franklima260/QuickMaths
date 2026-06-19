@@ -68,9 +68,9 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
         {
             try
             {
-                PluginLogger.Info($"UpdateSettings called. Options present={settings?.AdditionalOptions != null}");
+                PluginLogger.Info($"UpdateSettings called. Options present={settings.AdditionalOptions != null}");
 
-                if (settings?.AdditionalOptions == null)
+                if (settings.AdditionalOptions == null)
                     return;
 
                 foreach (var option in settings.AdditionalOptions)
