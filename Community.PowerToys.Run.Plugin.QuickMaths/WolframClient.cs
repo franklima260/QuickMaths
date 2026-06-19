@@ -55,8 +55,9 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
             query = normalized;
 
             var encodedQuery = Uri.EscapeDataString(query);
-            var url = $"https://api.wolframalpha.com/v1/result?appid={_appId}&i={encodedQuery}";
-            PluginLogger.Debug("GET " + url.Replace(_appId, "***"));
+            var encodedAppId = Uri.EscapeDataString(_appId);
+            var url = $"https://api.wolframalpha.com/v1/result?appid={encodedAppId}&i={encodedQuery}";
+            PluginLogger.Debug("GET " + url.Replace(encodedAppId, "***"));
 
             try
             {
