@@ -36,6 +36,24 @@ namespace QuickMaths.Tests
             Assert.IsTrue(result.Contains("not configured"), $"Unexpected: {result}");
         }
 
+        // --- NormalizeQuery ---
+
+        [DataTestMethod]
+        [DataRow(".5*2", "0.5*2")]
+        [DataRow("1+.5", "1+0.5")]
+        [DataRow(".5+.3", "0.5+0.3")]
+        [DataRow("0.5*2", "0.5*2")]
+        [DataRow("12.34", "12.34")]
+        [DataRow("-.5", "-0.5")]
+        [DataRow("foo .5", "foo 0.5")]
+        [DataRow(".", ".")]
+        [DataRow("1.", "1.")]
+        public void NormalizeQuery_PrependsZeroToBareDecimals(string input, string expected)
+        {
+            var result = WolframClient.NormalizeQuery(input);
+            Assert.AreEqual(expected, result);
+        }
+
         // --- Success path ---
 
         [TestMethod]
