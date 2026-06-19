@@ -62,6 +62,18 @@ namespace QuickMaths.Tests
             _mockClient.Verify(c => c.QueryAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
         }
 
+        // --- Delayed Query, query string too long ---
+
+        [TestMethod]
+        public void Query_Delayed_ReturnsEmpty_WhenQueryTooLong()
+        {
+            var longQuery = new string('1', 201);
+            var results = _main.Query(MakeQuery(longQuery), delayedExecution: true);
+
+            Assert.AreEqual(0, results.Count);
+            _mockClient.Verify(c => c.QueryAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
         // --- Delayed Query, math input → Wolfram called and result returned ---
 
         [TestMethod]

@@ -107,7 +107,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
             if (!delayedExecution)
                 return new List<Result>();
 
-            if (string.IsNullOrWhiteSpace(query.Search))
+            if (string.IsNullOrWhiteSpace(query.Search) || query.Search.Length > 200)
                 return new List<Result>();
 
             var explicit_ = IsExplicitInvocation(query);
