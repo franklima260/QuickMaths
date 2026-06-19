@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Collections.Concurrent;
+using System.Threading;
 
 namespace Community.PowerToys.Run.Plugin.QuickMaths
 {
@@ -11,7 +13,8 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
     internal static class PluginLogger
     {
         private static string? _logPath;
-        private static readonly object _lock = new();
+        private static BlockingCollection<string>? _logQueue;
+        private static Thread? _loggingThread;
 
         public static void Initialize()
         {
@@ -20,7 +23,32 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
                 "Microsoft", "PowerToys", "PowerToys Run", "Logs", "QuickMaths");
             Directory.CreateDirectory(dir);
             _logPath = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd}.txt");
+
+            _logQueue = new BlockingCollection<string>(new ConcurrentQueue<string>());
+            _loggingThread = new Thread(ProcessLogQueue)
+            {
+                IsBackground = true,
+                Name = "QuickMathsLogger"
+            };
+            _loggingThread.Start();
+
             Info("Logger initialized.");
+        }
+
+        private static void ProcessLogQueue()
+        {
+            if (_logQueue == null) return;
+
+            foreach (var line in _logQueue.GetConsumingEnumerable())
+            {
+                if (_logPath == null) continue;
+
+                try
+                {
+                    File.AppendAllText(_logPath, line + Environment.NewLine);
+                }
+                catch { /* never crash the plugin due to logging */ }
+            }
         }
 
         public static void Info(string message, [CallerMemberName] string caller = "") =>
@@ -37,12 +65,11 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
 
         private static void Write(string level, string caller, string message)
         {
-            if (_logPath == null) return;
+            if (_logPath == null || _logQueue == null || _logQueue.IsAddingCompleted) return;
             var line = $"[{DateTime.Now:HH:mm:ss.fff}] [{level}] [{caller}] {message}";
             try
             {
-                lock (_lock)
-                    File.AppendAllText(_logPath, line + Environment.NewLine);
+                _logQueue.Add(line);
             }
             catch { /* never crash the plugin due to logging */ }
         }
