@@ -7,6 +7,8 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
 {
     public class WolframClient : IWolframClient
     {
+        private const string ApiUrl = "https://api.wolframalpha.com/v1/result";
+
         private readonly HttpClient _httpClient;
         private string? _appId;
 
@@ -55,7 +57,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
             query = normalized;
 
             var encodedQuery = Uri.EscapeDataString(query);
-            var url = $"https://api.wolframalpha.com/v1/result?appid={_appId}&i={encodedQuery}";
+            var url = $"{ApiUrl}?appid={_appId}&i={encodedQuery}";
             PluginLogger.Debug("GET " + url.Replace(_appId, "***"));
 
             try
