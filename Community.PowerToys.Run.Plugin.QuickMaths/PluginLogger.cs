@@ -38,7 +38,8 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
         private static void Write(string level, string caller, string message)
         {
             if (_logPath == null) return;
-            var line = $"[{DateTime.Now:HH:mm:ss.fff}] [{level}] [{caller}] {message}";
+            var sanitizedMessage = message.Replace("\r", " ").Replace("\n", " ");
+            var line = $"[{DateTime.Now:HH:mm:ss.fff}] [{level}] [{caller}] {sanitizedMessage}";
             try
             {
                 lock (_lock)
