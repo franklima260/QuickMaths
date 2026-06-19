@@ -120,7 +120,7 @@ namespace Community.PowerToys.Run.Plugin.QuickMaths
             try
             {
                 PluginLogger.Info($"Sending query to Wolfram Alpha: {query.Search}");
-                var resultStr = _wolframClient.QueryAsync(query.Search, CancellationToken.None).GetAwaiter().GetResult();
+                var resultStr = System.Threading.Tasks.Task.Run(() => _wolframClient.QueryAsync(query.Search, CancellationToken.None)).GetAwaiter().GetResult();
                 PluginLogger.Info($"Wolfram Alpha response: {resultStr}");
 
                 return new List<Result>
