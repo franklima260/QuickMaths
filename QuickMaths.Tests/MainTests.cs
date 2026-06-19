@@ -137,6 +137,17 @@ namespace QuickMaths.Tests
             Assert.AreEqual("42", results[0].Title);
         }
 
+        // --- LoadContextMenus ---
+
+        [TestMethod]
+        public void LoadContextMenus_AlwaysReturnsEmptyList()
+        {
+            var results = _main.LoadContextMenus(null!);
+
+            Assert.IsNotNull(results);
+            Assert.AreEqual(0, results.Count);
+        }
+
         // --- Helper ---
 
         // Query(rawQuery, actionKeyword): Search = rawQuery.Substring(actionKeyword.Length).Trim()
