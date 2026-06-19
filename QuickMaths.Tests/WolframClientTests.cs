@@ -114,6 +114,21 @@ namespace QuickMaths.Tests
                 () => client.QueryAsync("2+2", cts.Token));
         }
 
+        // --- General Exception ---
+
+        [TestMethod]
+        public async Task QueryAsync_ReturnsErrorMessage_OnUnexpectedException()
+        {
+            var handler = new ThrowingHttpHandler();
+            var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(5) };
+            using var client = new WolframClient(http);
+            client.UpdateAppId("TEST_APP_ID");
+
+            var result = await client.QueryAsync("2+2", CancellationToken.None);
+
+            Assert.AreEqual("Request failed: Test exception", result);
+        }
+
         // --- Fake HTTP handlers ---
 
         private sealed class FakeHttpHandler(HttpStatusCode status, string body) : HttpMessageHandler
@@ -140,6 +155,14 @@ namespace QuickMaths.Tests
             {
                 token.ThrowIfCancellationRequested();
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+            }
+        }
+
+        private sealed class ThrowingHttpHandler : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+            {
+                throw new Exception("Test exception");
             }
         }
     }
